@@ -348,6 +348,52 @@
   footer ol{margin:0 0 14px;padding-left:20px;font-size:13px;color:var(--ink-soft);line-height:1.7}
   footer ol li{margin:6px 0}
 
+  /* ---------- december calendar ---------- */
+  .cal-card{padding:16px 14px 14px}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .cal-head h2{margin:0;font-size:17.5px}
+  .cal-legend{display:flex;flex-wrap:wrap;gap:5px 10px;margin:0 0 6px;font-size:11.5px;font-weight:700;color:var(--ink-soft)}
+  .cal-legend span{display:inline-flex;align-items:center;gap:5px}
+  .cal-legend i{width:7px;height:7px;border-radius:50%;display:block}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+  .cal-grid .wd{text-align:center;font-size:11px;font-weight:800;color:var(--ink-faint);padding:2px 0 5px}
+  .cal-grid .wd.sun{color:#E4748C}
+  .cal-grid .wd.sat{color:#6C9BD2}
+  .cal-grid button.d{
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    aspect-ratio:1/1;min-height:38px;padding:2px 0;border-radius:12px;
+    background:#FDF7F2;border:1px solid transparent;color:var(--ink);
+    font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
+    transition:background .16s,border-color .16s,transform .16s;
+  }
+  .cal-grid button.d:active{transform:scale(.94)}
+  .cal-grid button.d .dn{line-height:1;font-variant-numeric:tabular-nums}
+  .cal-grid button.d.sat .dn{color:#4F81BE}
+  .cal-grid button.d.sun .dn{color:#D2647C}
+  .cal-grid button.d.has{background:#FFFDF9;border-color:var(--line);box-shadow:0 2px 6px rgba(176,126,96,.06)}
+  .cal-grid button.d.trip{background:linear-gradient(160deg,#F1F7FE 0%,#E7F2FC 100%);border-color:#DCE9F6}
+  .cal-grid button.d.today{border-color:var(--green);box-shadow:0 0 0 2px rgba(99,191,116,.22)}
+  .cal-grid button.d.sel{background:var(--green-l);border-color:var(--green-d);box-shadow:0 0 0 2px rgba(99,191,116,.28)}
+  .cal-grid .dots{display:flex;gap:2.5px;height:5px;align-items:center}
+  .cal-grid .dots i{width:5px;height:5px;border-radius:50%;display:block}
+  .dot-trip{background:var(--blue)}
+  .dot-deadline{background:var(--peach)}
+  .dot-point{background:var(--green)}
+  .dot-event{background:var(--pink)}
+  .cal-msg{margin:10px 2px 0;font-size:12px;color:var(--ink-faint);font-weight:600;min-height:18px}
+  .cal-msg b{color:var(--ink);font-weight:800}
+  .mlist{list-style:none;margin:0;padding:0}
+  .mgroup{padding:12px;margin:0 -12px;border-radius:14px;border-top:1px dashed var(--line);transition:background .25s}
+  .mgroup:first-child{border-top:0;padding-top:2px}
+  .mgroup.is-sel{background:var(--green-l);border-top-color:transparent}
+  .mgroup-h{display:flex;align-items:center;gap:7px}
+  .mdate{font-size:13.5px;font-weight:800;letter-spacing:-0.01em}
+  .mdate em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--ink-faint);margin-left:4px}
+  .mgroup .rows > li{padding:10px 0}
+  .mgroup .rows > li:first-child{padding-top:6px}
+  .mgroup .row-ico{width:30px;height:30px;border-radius:10px;font-size:14.5px}
+  .mgroup .row-main b{font-size:14px}
+
   /* ---------- svg animation ---------- */
   .mascot-bob{animation:bob 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
@@ -571,6 +617,7 @@
   <!-- ============ quick chips ============ -->
   <div class="chips">
     <button class="chip" type="button" data-goto="trip"><span class="em">✈️</span> 여행 <b id="chipTrip">D-18</b></button>
+    <button class="chip" type="button" data-goto="cal"><span class="em">📅</span> 12월 일정 <b id="chipDec">31</b></button>
     <button class="chip" type="button" data-goto="today"><span class="em">🔴</span> 20:30 <b>본방</b></button>
     <button class="chip" type="button" data-goto="status"><span class="em">💎</span> <b>953,500P</b></button>
     <button class="chip" type="button" data-goto="status"><span class="em">📝</span> 라운지 <b>12/70</b></button>
@@ -579,6 +626,7 @@
   <!-- ============ tabs ============ -->
   <nav class="tabbar" role="tablist" aria-label="비서실 메뉴">
     <button class="tab-btn" type="button" role="tab" id="tabbtn-today" aria-controls="tab-today" aria-selected="true" data-tab="today"><span class="em">🌤</span> 오늘</button>
+    <button class="tab-btn" type="button" role="tab" id="tabbtn-cal" aria-controls="tab-cal" aria-selected="false" data-tab="cal"><span class="em">📅</span> 12월</button>
     <button class="tab-btn" type="button" role="tab" id="tabbtn-status" aria-controls="tab-status" aria-selected="false" data-tab="status"><span class="em">📊</span> 현황</button>
     <button class="tab-btn" type="button" role="tab" id="tabbtn-event" aria-controls="tab-event" aria-selected="false" data-tab="event"><span class="em">🎁</span> 체험단</button>
     <button class="tab-btn" type="button" role="tab" id="tabbtn-trip" aria-controls="tab-trip" aria-selected="false" data-tab="trip"><span class="em">✈️</span> 여행</button>
@@ -681,6 +729,33 @@
       </div>
     </section>
 
+    <!-- ================= DECEMBER ================= -->
+    <section class="panel" id="tab-cal" role="tabpanel" aria-labelledby="tabbtn-cal" hidden>
+      <div class="card cal-card">
+        <div class="cal-head">
+          <h2>📅 2026년 12월</h2>
+          <span class="pill green" id="calCount">일정 0개</span>
+        </div>
+        <div class="cal-legend">
+          <span><i class="dot-trip"></i>여행</span>
+          <span><i class="dot-deadline"></i>마감</span>
+          <span><i class="dot-point"></i>포인트·가계부</span>
+          <span><i class="dot-event"></i>행사·발표</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <p class="cal-msg" id="calMsg">날짜를 누르면 그날 일정으로 내려가요.</p>
+      </div>
+
+      <h3 class="sec-title"><span class="em">🗓</span> 12월 일정 전체</h3>
+      <div class="card">
+        <ul class="mlist" id="mList"></ul>
+      </div>
+
+      <div class="note-box">
+        매일 도는 루틴은 달력에 따로 넣지 않았어요 — 06:00 마감 브리핑 · 13:00 다이렉트 포인트 · 14:00 차즘 응모 · 23:00 채용공고.
+      </div>
+    </section>
+
     <!-- ================= STATUS ================= -->
     <section class="panel" id="tab-status" role="tabpanel" aria-labelledby="tabbtn-status" hidden>
       <h3 class="sec-title"><span class="em">📝</span> 네이버 라운지 · 3주차</h3>
@@ -737,6 +812,37 @@
 
     <!-- ================= EVENT ================= -->
     <section class="panel" id="tab-event" role="tabpanel" aria-labelledby="tabbtn-event" hidden>
+      <h3 class="sec-title"><span class="em">✍️</span> 써야 할 후기 3건</h3>
+      <div class="card">
+        <ul class="rows">
+          <li>
+            <div class="row-line">
+              <div class="row-ico">🗄</div>
+              <div class="row-main"><b>스타일씨 · UH홈데코 위생백 미니 300매</b><span>4,400C · 미작성</span></div>
+              <span class="dday soon" data-deadline="2026-12-02">D-2</span>
+            </div>
+            <p class="row-note">구매 인증 → 블로그 후기 → 링크 제출 순서예요. 살림용이라 사진 찍기 쉬우니 페이스타올 다음 순서로 잡으면 됩니다.</p>
+          </li>
+          <li>
+            <div class="row-line">
+              <div class="row-ico">🧽</div>
+              <div class="row-main"><b>스타일씨 · 세수 식기세척기 세제</b><span>6,990C · 미작성</span></div>
+              <span class="dday" data-deadline="2026-12-07">D-7</span>
+            </div>
+            <p class="row-note">주방 사진을 미리 몇 장 모아 두면 후기가 빨라져요.</p>
+          </li>
+          <li>
+            <div class="row-line">
+              <div class="row-ico">🐟</div>
+              <div class="row-main"><b>리뷰노트 · 장어광장 숟불구이 청주율량점</b><span>5만 원 자유이용권 + 5,000P · 블로그+클립</span></div>
+              <span class="dday">미작성</span>
+            </div>
+            <p class="row-note">공지에 마감일이 없어서 확인되는 대로 알려 드릴게요. 블로그 글과 클립을 같이 올리는 건이라 촬영분부터 챙기면 좋아요.</p>
+          </li>
+        </ul>
+        <div class="note-box">페이스타올(5,380C)은 오늘(11/30) 마감이라 아래 선정 목록에 따로 뒀어요.</div>
+      </div>
+
       <h3 class="sec-title"><span class="em">🧴</span> 스타일씨 · 선정 5건</h3>
       <div class="card">
         <details class="acc">
@@ -925,11 +1031,11 @@
           <span class="tally" data-tally="trip">0/0</span>
         </div>
         <ul class="chk" data-tally-group="trip">
-          <li><label><input type="checkbox" data-key="passport"><span class="box"></span><span class="txt">여권 수령 확인 + 예약에 여권번호 반영</span></label></li>
-          <li><label><input type="checkbox" data-key="idp"><span class="box"></span><span class="txt">국제운전면허증 두 사람 몫 준비<em>진천경찰서 8,500원 · 여권 사진 재활용</em></span></label></li>
-          <li><label><input type="checkbox" data-key="travel-ins"><span class="box"></span><span class="txt">여행자보험 가입<em>해외 질병 의료비는 1,000만 원 이상으로</em></span></label></li>
+          <li><label><input type="checkbox" data-key="passport" data-done="1" checked><span class="box"></span><span class="txt">여권 수령 확인 + 예약에 여권번호 반영<em>완료</em></span></label></li>
+          <li><label><input type="checkbox" data-key="idp" data-done="1" checked><span class="box"></span><span class="txt">국제운전면허증 두 사람 몫 준비<em>완료</em></span></label></li>
+          <li><label><input type="checkbox" data-key="travel-ins" data-done="1" checked><span class="box"></span><span class="txt">여행자보험 가입<em>완료</em></span></label></li>
           <li><label><input type="checkbox" data-key="macau-bus"><span class="box"></span><span class="txt">마카오 직통버스 0원 사전 예약<em>예약 창이 11월 말~12월 초에 열려요</em></span></label></li>
-          <li><label><input type="checkbox" data-key="cruise-addon"><span class="box"></span><span class="txt">크루즈 인터넷·음료 사전 구매<em>탑승 후보다 15~20% 저렴</em></span></label></li>
+          <li><label><input type="checkbox" data-key="cruise-addon" data-done="1" checked><span class="box"></span><span class="txt">크루즈 인터넷·음료 사전 구매<em>완료</em></span></label></li>
           <li><label><input type="checkbox" data-key="wrinkle"><span class="box"></span><span class="txt">주름제거 스프레이 챙기기<em>크루즈는 스팀다리미 반입 금지</em></span></label></li>
           <li><label><input type="checkbox" data-key="pouch"><span class="box"></span><span class="txt">압축 파우치 준비<em>기내 수하물만인 구간이 있어요</em></span></label></li>
         </ul>
@@ -1205,7 +1311,11 @@
 
   $$('input[type="checkbox"][data-key]').forEach(function (inp) {
     var key = inp.getAttribute('data-key');
-    if (store[key]) { inp.checked = true; }
+    if (store[key] === true || (store[key] === undefined && inp.hasAttribute('data-done'))) {
+      inp.checked = true;
+    } else if (store[key] === false) {
+      inp.checked = false;
+    }
     inp.addEventListener('change', function () {
       store[key] = inp.checked;
       saveStore();
@@ -1216,7 +1326,145 @@
 
   ['today', 'trip'].forEach(updateTally);
 
+  /* ---------- december calendar ---------- */
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  var DEC_YEAR = 2026, DEC_MONTH = 11; // 2026년 12월
+
+  var DEC = [
+    { d: 1, e: '💎', t: '다이렉트 댓글 100개 보상 10,000P 신청', s: '신청일 · 신청하면 100만 P까지 36,500P', k: 'point' },
+    { d: 1, e: '🍲', t: '음성 소담밥집 방문형 마감', s: '충북 음성 · 방문형', k: 'deadline' },
+    { d: 2, e: '🧴', t: '스타일씨 UH홈데코 위생백 마감', s: '4,400C · 후기 제출', k: 'deadline' },
+    { d: 2, e: '🏇', t: '마사회 이벤트 마감', s: '응모 마감', k: 'deadline' },
+    { d: 2, e: '🎁', t: '구스페리 · 테라브루 발표', s: '응모 결과 발표', k: 'event' },
+    { d: 3, e: '🏠', t: '집들이 (회사 동료)', s: '저녁', k: 'event' },
+    { d: 3, e: '🍚', t: '진천 은아네한식뷔페 방문형 마감', s: '충북 진천 · 방문형', k: 'deadline' },
+    { d: 4, e: '🎁', t: '성평등가족부 퀴즈 발표', s: '응모 결과 발표', k: 'event' },
+    { d: 4, e: '📺', t: '《엄마가 미쳤어요》 주간 LIVE 마감', s: '본방 댓글 10개로 마무리', k: 'event' },
+    { d: 5, e: '📝', t: '네이버 라운지 3주차 마감', s: '주간 목표 507개', k: 'deadline' },
+    { d: 5, e: '🚗', t: '대부도 여행 (12/5~6)', s: '1박 2일', k: 'trip' },
+    { d: 6, e: '🚗', t: '대부도 여행 마무리', s: '청주 복귀', k: 'trip' },
+    { d: 7, e: '🧽', t: '스타일씨 세수 식세척기 세제 마감', s: '6,990C · 후기 제출', k: 'deadline' },
+    { d: 7, e: '📱', t: '대만 eSIM 발표', s: '구매평 이벤트', k: 'event' },
+    { d: 9, e: '🕯', t: '스타일씨 더티노프 검수 기한', s: '12/09까지', k: 'deadline' },
+    { d: 9, e: '✈️', t: '인국공 이벤트 마감', s: '응모 마감', k: 'deadline' },
+    { d: 10, e: '🌿', t: '픽키 모임', k: 'event' },
+    { d: 11, e: '🧥', t: '스타일씨 행거 검수 기한', s: '12/11까지', k: 'deadline' },
+    { d: 14, e: '🎻', t: '조수미 송년음악회', s: '19:30 · 음성문화예술회관', k: 'event' },
+    { d: 15, e: '🎂', t: '친구 생일 모임', k: 'event' },
+    { d: 15, e: '🧻', t: '스타일씨 페이스타올 검수 예정', s: '검수 결과 확인', k: 'deadline' },
+    { d: 18, e: '✈️', t: '신혼여행 출발 (12/18~28)', s: '23:55 청주 → 타이베이 · 9박 10일', k: 'trip' },
+    { d: 18, e: '💼', t: '코스메카코리아 공채 마감', s: '보건관리자 · 충북 음성', k: 'deadline' },
+    { d: 19, e: '💰', t: '월급날 · 월간 가계부 정산', s: '20:00 정산 브리핑', k: 'point' },
+    { d: 20, e: '🚢', t: 'MSC 벨리시마 승선', s: '기륭 18:00 출항 · 4박 5일', k: 'trip' },
+    { d: 24, e: '🗼', t: '하선 → 마카오', s: '홍콩 경유 · 스튜디오 시티 1박', k: 'trip' },
+    { d: 25, e: '🎄', t: '크리스마스 · 홍콩 도착', s: '더 솔즈베리 YMCA 2박', k: 'trip' },
+    { d: 28, e: '🏠', t: '청주 도착', s: '홍콩 새벽 출발 · 제주 경유 · 10:05', k: 'trip' },
+    { d: 31, e: '🚙', t: '차즘 드림카 응모 마감', s: 'MINI·EV5 교대 응모 마지막 날', k: 'deadline' },
+    { d: 31, e: '💳', t: 'Mr.Life 이용 조건 마감', s: '12/31까지 26만 원 이용', k: 'point' },
+    { d: 31, e: '🚆', t: '국가철도공단 이벤트 마감', s: '응모 마감', k: 'deadline' }
+  ];
+
+  var DEC_BY_DAY = {};
+  DEC.forEach(function (ev) {
+    (DEC_BY_DAY[ev.d] = DEC_BY_DAY[ev.d] || []).push(ev);
+  });
+
+  function decWeekday(d) { return new Date(DEC_YEAR, DEC_MONTH, d).getDay(); }
+  function isTripDay(d) { return (d >= 5 && d <= 6) || (d >= 18 && d <= 28); }
+
+  function renderCalendar() {
+    var grid = $('#calGrid');
+    if (!grid) { return; }
+    var html = '';
+    WD.forEach(function (w, i) {
+      html += '<div class="wd' + (i === 0 ? ' sun' : '') + (i === 6 ? ' sat' : '') + '">' + w + '</div>';
+    });
+    var lead = new Date(DEC_YEAR, DEC_MONTH, 1).getDay();
+    for (var i = 0; i < lead; i++) { html += '<div></div>'; }
+    var last = new Date(DEC_YEAR, DEC_MONTH + 1, 0).getDate();
+
+    for (var d = 1; d <= last; d++) {
+      var evs = DEC_BY_DAY[d] || [];
+      var wd = decWeekday(d);
+      var cls = 'd';
+      if (evs.length) { cls += ' has'; }
+      if (isTripDay(d)) { cls += ' trip'; }
+      if (wd === 0) { cls += ' sun'; }
+      if (wd === 6) { cls += ' sat'; }
+      html += '<button type="button" class="' + cls + '" data-day="' + d + '" aria-label="12월 ' + d + '일 일정 ' + evs.length + '개">';
+      html += '<span class="dn">' + d + '</span>';
+      if (evs.length) {
+        var kinds = [];
+        evs.forEach(function (ev) { if (kinds.indexOf(ev.k) < 0) { kinds.push(ev.k); } });
+        html += '<span class="dots">';
+        kinds.slice(0, 3).forEach(function (k) { html += '<i class="dot-' + k + '"></i>'; });
+        html += '</span>';
+      }
+      html += '</button>';
+    }
+    grid.innerHTML = html;
+
+    var k = nowKST();
+    if (k.getFullYear() === DEC_YEAR && k.getMonth() === DEC_MONTH) {
+      var tb = grid.querySelector('button[data-day="' + k.getDate() + '"]');
+      if (tb) { tb.classList.add('today'); }
+    }
+
+    var counter = $('#calCount');
+    if (counter) { counter.textContent = '일정 ' + DEC.length + '개'; }
+    var chip = $('#chipDec');
+    if (chip) { chip.textContent = DEC.length; }
+
+    grid.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('button.d') : null;
+      if (!btn) { return; }
+      selectDay(Number(btn.getAttribute('data-day')), btn);
+    });
+  }
+
+  function renderMonthList() {
+    var list = $('#mList');
+    if (!list) { return; }
+    var days = Object.keys(DEC_BY_DAY).map(Number).sort(function (a, b) { return a - b; });
+    var html = '';
+    days.forEach(function (d) {
+      var evs = DEC_BY_DAY[d];
+      html += '<li class="mgroup" id="g-' + d + '">';
+      html += '<div class="mgroup-h"><span class="mdate">12월 ' + d + '일<em>' + WD[decWeekday(d)] + '요일</em></span>';
+      html += '<span class="muted" style="margin-left:auto">' + evs.length + '개</span></div>';
+      html += '<ul class="rows">';
+      evs.forEach(function (ev) {
+        html += '<li><div class="row-line"><div class="row-ico">' + ev.e + '</div><div class="row-main"><b>' + ev.t + '</b>';
+        if (ev.s) { html += '<span>' + ev.s + '</span>'; }
+        html += '</div></div></li>';
+      });
+      html += '</ul></li>';
+    });
+    list.innerHTML = html;
+  }
+
+  function selectDay(d, btn) {
+    $$('#calGrid button.d.sel').forEach(function (b) { b.classList.remove('sel'); });
+    if (btn) { btn.classList.add('sel'); }
+    $$('.mgroup.is-sel').forEach(function (g) { g.classList.remove('is-sel'); });
+
+    var group = document.getElementById('g-' + d);
+    var evs = DEC_BY_DAY[d] || [];
+    if (group) { group.classList.add('is-sel'); }
+
+    var msg = $('#calMsg');
+    if (msg) {
+      msg.innerHTML = '<b>12/' + d + ' (' + WD[decWeekday(d)] + ')</b> · ' + (evs.length ? '일정 ' + evs.length + '개' : '비어 있는 날이에요');
+    }
+    if (group) {
+      var y = group.getBoundingClientRect().top + window.pageYOffset - 74;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  }
+
   /* ---------- boot ---------- */
+  renderCalendar();
+  renderMonthList();
   pickLine();
   tick();
   updateDdays();
