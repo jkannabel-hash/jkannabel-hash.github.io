@@ -704,7 +704,7 @@
   <!-- ============ quick chips ============ -->
   <div class="chips">
     <button class="chip" type="button" data-goto="trip"><span class="em">✈️</span> 여행 <b id="chipTrip">D-17</b></button>
-    <button class="chip" type="button" data-goto="diet"><span class="em">🥗</span> 다이어트 <b id="chipDiet">58.5kg</b></button>
+    <button class="chip" type="button" data-goto="diet"><span class="em">🥗</span> 다이어트 <b id="chipDiet">58.9kg</b></button>
     <button class="chip" type="button" data-goto="cal"><span class="em">📅</span> 12월 일정 <b id="chipDec">37</b></button>
     <button class="chip" type="button" data-goto="today"><span class="em">🔴</span> 20:30 <b>본방</b></button>
     <button class="chip" type="button" data-goto="status"><span class="em">💎</span> <b>955,500P</b></button>
@@ -1839,7 +1839,7 @@
   var DIET_KEY = 'pumpkin.diet.v1';
   var DIET_GOAL = 48.0;
   var STEP_GOAL = 8000;
-  var DIET_SAMPLE = [{ d: '2026-11-13', w: 58.8 }, { d: '2026-11-30', w: 58.5 }];
+  var DIET_SAMPLE = [{ d: '2026-11-13', w: 58.8 }, { d: '2026-11-30', w: 58.5 }, { d: '2026-12-01', w: 58.9 }];
   var diet = { weights: DIET_SAMPLE, days: {} };
   try {
     var rawDiet = localStorage.getItem(DIET_KEY);
@@ -1849,6 +1849,9 @@
       if (pd.days) { diet.days = pd.days; }
       if (!diet.weights.some(function (w) { return w.d === '2026-11-30'; })) {
         diet.weights.push({ d: '2026-11-30', w: 58.5 });
+      }
+      if (!diet.weights.some(function (w) { return w.d === '2026-12-01'; })) {
+        diet.weights.push({ d: '2026-12-01', w: 58.9 });
       }
     }
   } catch (e) { diet = { weights: DIET_SAMPLE, days: {} }; }
