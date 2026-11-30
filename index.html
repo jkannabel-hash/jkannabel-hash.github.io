@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF6EE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="펌킨 비서실">
+<meta name="description" content="펌킨이 매일 챙기는 일정·체험단·여행·채용 소식을 한눈에 보는 비서실">
+<title>펌킨 비서실</title>
+<style>
+  :root{
+    --bg:#FFF7F0;
+    --bg2:#FFEDE0;
+    --card:#FFFFFF;
+    --ink:#3B3230;
+    --ink-soft:#7C6C65;
+    --ink-faint:#A79690;
+    --line:#F2E3D8;
+    --green:#63BF74;
+    --green-d:#3E9C63;
+    --green-l:#E9F7EC;
+    --peach:#FFB59B;
+    --peach-l:#FFE8DC;
+    --yellow:#FFC94D;
+    --yellow-l:#FFF4D6;
+    --pink:#FF93A8;
+    --pink-l:#FFE7EC;
+    --blue:#8FB8E8;
+    --blue-l:#E9F2FC;
+    --shadow:0 8px 24px rgba(176,126,96,.10),0 2px 6px rgba(176,126,96,.05);
+    --r:22px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 500px at 10% -10%, #FFE9D6 0%, rgba(255,233,214,0) 60%),
+      radial-gradient(900px 480px at 100% 0%, #E9F7EC 0%, rgba(233,247,236,0) 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.58;
+    -webkit-text-size-adjust:100%;
+    letter-spacing:-0.01em;
+  }
+  .wrap{
+    max-width:520px;
+    margin:0 auto;
+    padding:14px 16px calc(40px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    border-radius:28px;
+    padding:18px 18px 12px;
+    background:linear-gradient(160deg,#FFF6EC 0%,#FFE9DC 55%,#FFDFD0 100%);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,.7);
+  }
+  .hero::before{
+    content:"";
+    position:absolute;inset:-40% -10% auto -10%;height:70%;
+    background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0));
+    pointer-events:none;
+  }
+  .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:relative}
+  .hero-title{
+    margin:0;font-size:22px;font-weight:800;letter-spacing:-0.03em;
+    display:flex;align-items:center;gap:8px;
+  }
+  .hero-title .seed{font-size:18px}
+  .hero-date{margin:2px 0 0;font-size:12.5px;color:#9A7F72;font-weight:600}
+  .clock{
+    font-variant-numeric:tabular-nums;
+    font-size:13px;font-weight:800;color:#8A6A58;
+    background:rgba(255,255,255,.72);
+    border-radius:999px;padding:6px 11px;
+    border:1px solid rgba(255,255,255,.9);
+    white-space:nowrap;
+  }
+  .scene{display:block;width:100%;height:auto;margin:2px auto -4px}
+  .hero-line{
+    margin:0;text-align:center;font-size:13px;font-weight:700;color:#8A6A58;
+    background:rgba(255,255,255,.6);border-radius:999px;padding:7px 14px;
+    display:block;width:fit-content;max-width:100%;margin:0 auto;
+  }
+  .hero-note{
+    margin:10px 0 0;text-align:center;font-size:12px;color:#9A7F72;
+    display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;
+  }
+  .hero-note .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(99,191,116,.18)}
+  .hero-note.stale{color:#B4553E;font-weight:700}
+  .hero-note.stale .dot{background:#E86A4A;box-shadow:0 0 0 3px rgba(232,106,74,.16)}
+
+  /* ---------- chips ---------- */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;
+    display:flex;align-items:center;gap:7px;
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:10px 13px;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink);
+    box-shadow:0 3px 10px rgba(176,126,96,.07);
+    cursor:pointer;
+  }
+  .chip b{font-size:15px;font-weight:800;color:var(--green-d)}
+  .chip:active{transform:scale(.97)}
+  .chip .em{font-size:14px}
+
+  /* ---------- tabs ---------- */
+  .tabbar{
+    position:sticky;top:0;z-index:30;
+    margin:10px -16px 0;padding:8px 16px;
+    background:rgba(255,247,240,.86);
+    -webkit-backdrop-filter:saturate(1.4) blur(12px);
+    backdrop-filter:saturate(1.4) blur(12px);
+    border-bottom:1px solid rgba(242,227,216,.7);
+    display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+  }
+  .tabbar::-webkit-scrollbar{display:none}
+  .tab-btn{
+    flex:0 0 auto;min-height:44px;
+    display:flex;align-items:center;gap:5px;
+    padding:0 15px;border-radius:999px;border:1px solid transparent;
+    background:transparent;color:var(--ink-soft);
+    font:inherit;font-size:14px;font-weight:700;cursor:pointer;
+    transition:background .18s,color .18s,transform .18s;
+  }
+  .tab-btn .em{font-size:15px}
+  .tab-btn[aria-selected="true"]{
+    background:#fff;color:var(--ink);
+    border-color:var(--line);
+    box-shadow:0 4px 14px rgba(176,126,96,.12);
+  }
+  .tab-btn:active{transform:scale(.97)}
+
+  /* ---------- panels & cards ---------- */
+  .panel{padding-top:16px;animation:rise .35s ease both}
+  .panel[hidden]{display:none}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sec-title{
+    margin:22px 4px 10px;font-size:14px;font-weight:800;color:var(--ink-soft);
+    display:flex;align-items:center;gap:7px;letter-spacing:-0.01em;
+  }
+  .sec-title:first-child{margin-top:2px}
+  .sec-title .em{font-size:15px}
+  .card{
+    background:var(--card);border-radius:var(--r);padding:18px;
+    box-shadow:var(--shadow);border:1px solid rgba(242,227,216,.85);
+    margin-bottom:12px;
+  }
+  .card h2{margin:0 0 6px;font-size:17.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.35}
+  .card p{margin:0;font-size:14px;color:var(--ink-soft)}
+  .card p + p{margin-top:8px}
+  .card b{color:var(--ink)}
+  .muted{color:var(--ink-faint);font-size:12.5px}
+  .row-between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .top-gap{margin-top:12px}
+
+  .pill{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:11.5px;font-weight:800;letter-spacing:0;
+    padding:5px 10px;border-radius:999px;background:var(--peach-l);color:#B4593B;
+    border:1px solid rgba(255,181,155,.4);
+  }
+  .pill.green{background:var(--green-l);color:var(--green-d);border-color:rgba(99,191,116,.35)}
+  .pill.yellow{background:var(--yellow-l);color:#A47A12;border-color:rgba(255,201,77,.45)}
+  .pill.blue{background:var(--blue-l);color:#3F6FA8;border-color:rgba(143,184,232,.4)}
+  .pill.pink{background:var(--pink-l);color:#C2415C;border-color:rgba(255,147,168,.4)}
+
+  .count{font-size:13px;font-weight:800;color:#B4593B;font-variant-numeric:tabular-nums}
+  .count-live{color:#D63A5A}
+  .count-done{color:var(--ink-faint);font-weight:700}
+
+  .mini-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .mini{
+    font-size:11.5px;font-weight:700;color:var(--ink-soft);
+    background:#FBF3EC;border-radius:999px;padding:5px 10px;
+  }
+
+  /* ---------- rows (deadline list) ---------- */
+  .rows{list-style:none;margin:0;padding:0}
+  .rows > li{padding:14px 0;border-top:1px dashed var(--line)}
+  .rows > li:first-child{padding-top:0;border-top:0}
+  .rows > li:last-child{padding-bottom:0}
+  .row-line{display:flex;align-items:flex-start;gap:11px}
+  .row-ico{
+    flex:0 0 auto;width:34px;height:34px;border-radius:11px;
+    display:flex;align-items:center;justify-content:center;font-size:16px;
+    background:#FBF3EC;
+  }
+  .row-main{flex:1 1 auto;min-width:0}
+  .row-main b{display:block;font-size:14.5px;font-weight:800;line-height:1.4}
+  .row-main span{display:block;font-size:12.5px;color:var(--ink-faint);margin-top:2px}
+  .dday{
+    flex:0 0 auto;font-size:11.5px;font-weight:800;
+    padding:4px 9px;border-radius:999px;
+    background:#F4EDE7;color:var(--ink-faint);
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .dday.hot{background:var(--pink-l);color:#C2415C}
+  .dday.soon{background:var(--yellow-l);color:#A47A12}
+  .dday.done{background:#F1EFEE;color:#B0A6A1}
+  .row-note{margin:8px 0 0 45px;font-size:12.5px;color:var(--ink-soft);line-height:1.55}
+
+  /* ---------- progress ---------- */
+  .bar{height:12px;border-radius:999px;background:#F5EAE1;overflow:hidden;position:relative}
+  .bar > i{
+    display:block;height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,#8BD98F 0%,#4FA96B 100%);
+    transition:width 1.1s cubic-bezier(.2,.8,.2,1);
+  }
+  .bar.peach > i{background:linear-gradient(90deg,#FFC7A8 0%,#FF8E5E 100%)}
+  .bar.blue > i{background:linear-gradient(90deg,#A7CDF2 0%,#5C93D6 100%)}
+  .big-num{
+    display:flex;align-items:baseline;gap:6px;margin:2px 0 10px;
+    font-variant-numeric:tabular-nums;
+  }
+  .big-num .n{font-size:30px;font-weight:800;letter-spacing:-0.03em;line-height:1}
+  .big-num .of{font-size:14px;font-weight:700;color:var(--ink-faint)}
+  .bar-legend{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-faint);margin-top:7px;font-weight:600}
+  .kv{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+
+  /* ---------- timeline ---------- */
+  .timeline{list-style:none;margin:0;padding:0}
+  .timeline li{
+    display:flex;gap:12px;position:relative;padding:0 0 16px 0;
+  }
+  .timeline li:last-child{padding-bottom:0}
+  .timeline li::before{
+    content:"";position:absolute;left:69px;top:20px;bottom:0;width:2px;
+    background:linear-gradient(#EFE2D7,#F7EDE5);
+  }
+  .timeline li:last-child::before{display:none}
+  .timeline .t{
+    flex:0 0 52px;font-size:12.5px;font-weight:800;color:var(--ink-soft);
+    font-variant-numeric:tabular-nums;padding-top:2px;
+  }
+  .timeline .dot{
+    flex:0 0 auto;width:12px;height:12px;border-radius:50%;margin-top:6px;
+    background:#fff;border:2.5px solid #E4D3C6;position:relative;z-index:1;
+  }
+  .timeline .body{flex:1 1 auto;min-width:0;padding-bottom:2px;margin-left:-2px}
+  .timeline .body b{display:block;font-size:14px;font-weight:800;line-height:1.4}
+  .timeline .body span{display:block;font-size:12.5px;color:var(--ink-faint);margin-top:1px}
+  .timeline li.done .dot{background:var(--green);border-color:var(--green)}
+  .timeline li.done .body b{color:var(--ink-faint);text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:#DCCFC7}
+  .timeline li.next .dot{background:#fff;border-color:var(--peach);box-shadow:0 0 0 4px rgba(255,181,155,.25)}
+  .timeline li.next .body b{color:#B4593B}
+
+  /* ---------- checklist ---------- */
+  .chk{list-style:none;margin:0;padding:0}
+  .chk li{border-top:1px dashed var(--line)}
+  .chk li:first-child{border-top:0}
+  .chk label{
+    position:relative;
+    display:flex;align-items:flex-start;gap:11px;
+    padding:12px 0;cursor:pointer;min-height:44px;
+  }
+  .chk li:first-child label{padding-top:2px}
+  .chk input{
+    position:absolute;opacity:0;width:1px;height:1px;
+  }
+  .chk .box{
+    flex:0 0 auto;width:22px;height:22px;border-radius:7px;margin-top:1px;
+    border:2px solid #E0CFC2;background:#fff;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .16s,border-color .16s,transform .16s;
+  }
+  .chk .box::after{
+    content:"";width:6px;height:11px;margin-top:-2px;
+    border-right:2.5px solid #fff;border-bottom:2.5px solid #fff;
+    transform:rotate(40deg) scale(.4);opacity:0;transition:opacity .16s,transform .16s;
+  }
+  .chk input:checked + .box{background:var(--green);border-color:var(--green)}
+  .chk input:checked + .box::after{opacity:1;transform:rotate(40deg) scale(1)}
+  .chk input:focus-visible + .box{box-shadow:0 0 0 4px rgba(99,191,116,.25)}
+  .chk .txt{flex:1 1 auto;font-size:14px;line-height:1.5;color:var(--ink)}
+  .chk .txt em{display:block;font-style:normal;font-size:12px;color:var(--ink-faint);margin-top:2px}
+  .chk input:checked ~ .txt{color:var(--ink-faint);text-decoration:line-through;text-decoration-color:#DCCFC7}
+  .chk-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .chk-head .tally{font-size:12px;font-weight:800;color:var(--green-d);font-variant-numeric:tabular-nums}
+
+  /* ---------- accordion ---------- */
+  details.acc{border-top:1px dashed var(--line)}
+  details.acc:first-of-type{border-top:0}
+  details.acc > summary{
+    display:flex;align-items:center;gap:11px;
+    padding:13px 0;cursor:pointer;list-style:none;min-height:44px;
+  }
+  details.acc > summary::-webkit-details-marker{display:none}
+  details.acc > summary::after{
+    content:"";flex:0 0 auto;width:8px;height:8px;margin-left:2px;
+    border-right:2px solid var(--ink-faint);border-bottom:2px solid var(--ink-faint);
+    transform:rotate(45deg) translateY(-2px);
+    transition:transform .2s;
+  }
+  details.acc[open] > summary::after{transform:rotate(-135deg) translateY(-2px)}
+  .acc-title{flex:1 1 auto;font-size:14.5px;font-weight:800;line-height:1.4;min-width:0}
+  .acc-title span{display:block;font-size:12px;font-weight:600;color:var(--ink-faint);margin-top:2px}
+  .acc-body{padding:0 0 14px 0;font-size:13px;color:var(--ink-soft);line-height:1.6}
+  .acc-body ul{margin:6px 0 0;padding-left:18px}
+  .acc-body li{margin:3px 0}
+
+  /* ---------- misc ---------- */
+  .taglist{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .tag{
+    font-size:12px;font-weight:700;color:var(--ink-soft);
+    background:#FBF3EC;border:1px solid #F3E6DB;border-radius:11px;padding:5px 9px;
+  }
+  .tag.green{background:var(--green-l);border-color:#D8EFDD;color:var(--green-d)}
+  .day-chip{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12px;font-weight:800;color:#B4593B;
+    background:var(--peach-l);border-radius:10px;padding:4px 9px;
+  }
+  .trip-hero{
+    background:linear-gradient(150deg,#EAF4FF 0%,#E9F7EC 100%);
+    border:1px solid #DCE9F6;
+  }
+  .trip-hero .big-num .n{font-size:44px;color:#2F6FA8}
+  .route{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:12.5px;font-weight:700;color:#4C6C88}
+  .route i{font-style:normal;color:#9FBBd1}
+  .note-box{
+    background:#FBF7F3;border:1px dashed #EDDCCE;border-radius:14px;
+    padding:11px 13px;font-size:12.5px;color:var(--ink-soft);margin-top:12px;
+  }
+  footer{margin-top:26px;text-align:center}
+  footer .fin{font-size:11.5px;color:var(--ink-faint);line-height:1.7}
+  footer details{text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 16px;box-shadow:var(--shadow);margin-bottom:12px}
+  footer details > summary{
+    list-style:none;cursor:pointer;padding:14px 0;font-size:13.5px;font-weight:800;
+    display:flex;align-items:center;gap:8px;min-height:44px;
+  }
+  footer details > summary::-webkit-details-marker{display:none}
+  footer details > summary::after{
+    content:"";margin-left:auto;width:8px;height:8px;
+    border-right:2px solid var(--ink-faint);border-bottom:2px solid var(--ink-faint);
+    transform:rotate(45deg) translateY(-2px);
+  }
+  footer details[open] > summary::after{transform:rotate(-135deg) translateY(-2px)}
+  footer ol{margin:0 0 14px;padding-left:20px;font-size:13px;color:var(--ink-soft);line-height:1.7}
+  footer ol li{margin:6px 0}
+
+  /* ---------- svg animation ---------- */
+  .mascot-bob{animation:bob 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .eyes{animation:blink 5.4s infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}98%{transform:scaleY(1)}}
+  .arm-wave{animation:wave 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 100%}
+  @keyframes wave{0%,60%,100%{transform:rotate(0)}75%{transform:rotate(-12deg)}87%{transform:rotate(6deg)}}
+  .steam path{animation:steam 3.2s ease-in-out infinite;opacity:0}
+  .steam path:nth-child(2){animation-delay:1.1s}
+  .steam path:nth-child(3){animation-delay:2.1s}
+  @keyframes steam{0%{opacity:0;transform:translateY(2px)}35%{opacity:.75}100%{opacity:0;transform:translateY(-12px)}}
+  .tw{animation:twinkle 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  .tw.d1{animation-delay:.9s}
+  .tw.d2{animation-delay:1.8s}
+  @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:.95;transform:scale(1.1)}}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .bar > i{transition:none !important}
+  }
+  @media (min-width:430px){
+    .wrap{padding-left:20px;padding-right:20px}
+    .tabbar{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
+    .hero-title{font-size:24px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1 class="hero-title"><span class="seed">🪴</span> 펌킨 비서실</h1>
+        <p class="hero-date">2026년 11월 30일 월요일 기준</p>
+      </div>
+      <div class="clock" id="clock">--:--</div>
+    </div>
+
+    <svg class="scene" viewBox="0 0 400 330" role="img" aria-label="아이소메트릭 비서실: 책상과 모니터, 커피, 벽걸이 달력, 창문, 그리고 초록색 ㅍ 모양 마스코트 펌킨">
+      <defs>
+        <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#CFE9F7"/><stop offset="1" stop-color="#EAF7F2"/>
+        </linearGradient>
+        <linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFEFE3"/><stop offset="1" stop-color="#FFDCC8"/>
+        </linearGradient>
+        <linearGradient id="gWallL" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFF8F0"/><stop offset="1" stop-color="#FDEBDF"/>
+        </linearGradient>
+        <linearGradient id="gWallR" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FBE7D9"/><stop offset="1" stop-color="#F5D6C3"/>
+        </linearGradient>
+        <linearGradient id="gDesk" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#FCE3CB"/><stop offset="1" stop-color="#F2C7A2"/>
+        </linearGradient>
+        <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8FDD92"/><stop offset="1" stop-color="#5FBD72"/>
+        </linearGradient>
+        <radialGradient id="gGlow" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#FFE3B8" stop-opacity=".42"/>
+          <stop offset="1" stop-color="#FFE3B8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- glow -->
+      <ellipse cx="205" cy="180" rx="190" ry="130" fill="url(#gGlow)"/>
+
+      <!-- floor -->
+      <polygon points="36,214 200,128 364,214 200,300" fill="url(#gFloor)"/>
+      <polygon points="36,214 200,128 364,214 200,300" fill="none" stroke="#EFCFBA" stroke-width="1.2"/>
+
+      <!-- walls -->
+      <polygon points="36,136 200,50 200,128 36,214" fill="url(#gWallL)"/>
+      <polygon points="200,50 364,136 364,214 200,128" fill="url(#gWallR)"/>
+      <polyline points="36,136 200,50 364,136" fill="none" stroke="#EACBB6" stroke-width="2.4" stroke-linecap="round"/>
+      <polyline points="36,214 200,128 364,214" fill="none" stroke="#E2BFA8" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- window on left wall -->
+      <g transform="matrix(1,-0.524,0,1,64,166)">
+        <rect x="-4" y="-4" width="78" height="46" rx="6" fill="#FFFFFF" opacity=".9"/>
+        <rect x="0" y="0" width="70" height="38" rx="4" fill="url(#gSky)"/>
+        <circle cx="52" cy="12" r="6.5" fill="#FFE59A"/>
+        <ellipse cx="20" cy="25" rx="12" ry="4.6" fill="#FFFFFF" opacity=".9"/>
+        <ellipse cx="32" cy="23" rx="7" ry="3.4" fill="#FFFFFF" opacity=".9"/>
+        <rect x="-6" y="38" width="82" height="4" rx="2" fill="#EFCDB6"/>
+      </g>
+
+      <!-- sticky note on left wall -->
+      <g transform="matrix(1,-0.524,0,1,150,130)">
+        <rect x="0" y="0" width="26" height="24" rx="3" fill="#FFF3C4" stroke="#F0E0A8"/>
+        <line x1="5" y1="8" x2="21" y2="8" stroke="#E3C766" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="5" y1="13" x2="17" y2="13" stroke="#E3C766" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+
+      <!-- calendar on right wall -->
+      <g transform="matrix(1,0.524,0,1,238,72)">
+        <rect x="0" y="0" width="46" height="52" rx="5" fill="#FFFFFF" stroke="#EFD9C9"/>
+        <rect x="0" y="0" width="46" height="13" rx="5" fill="#FFB49A"/>
+        <rect x="0" y="9" width="46" height="4" fill="#FFB49A"/>
+        <text x="23" y="10" text-anchor="middle" font-size="7.5" font-weight="700" fill="#8A3E2A" font-family="Helvetica, Arial, sans-serif">DEC</text>
+        <g fill="#F2DACA">
+          <rect x="8" y="20" width="6" height="5" rx="1.2"/>
+          <rect x="19" y="20" width="6" height="5" rx="1.2"/>
+          <rect x="30" y="20" width="6" height="5" rx="1.2"/>
+          <rect x="8" y="29" width="6" height="5" rx="1.2"/>
+          <rect x="19" y="29" width="6" height="5" rx="1.2"/>
+          <rect x="30" y="29" width="6" height="5" rx="1.2"/>
+          <rect x="8" y="38" width="6" height="5" rx="1.2"/>
+          <rect x="30" y="38" width="6" height="5" rx="1.2"/>
+        </g>
+        <rect x="19" y="38" width="6" height="5" rx="1.2" fill="#FF7E9A"/>
+      </g>
+
+      <!-- rug -->
+      <ellipse cx="196" cy="252" rx="112" ry="40" fill="#FFD9C4" opacity=".5"/>
+      <ellipse cx="196" cy="252" rx="86" ry="29" fill="#FFE9DB" opacity=".85"/>
+
+      <!-- desk shadow -->
+      <ellipse cx="176" cy="268" rx="76" ry="24" fill="#E9C0A8" opacity=".38"/>
+
+      <!-- desk -->
+      <g>
+        <polygon points="120.6,206 196.8,250 196.8,278 120.6,234" fill="#EEC5A3"/>
+        <polygon points="196.8,250 231.4,230 231.4,258 196.8,278" fill="#E0B492"/>
+        <polygon points="120.6,206 155.2,186 231.4,230 196.8,250" fill="url(#gDesk)" stroke="#E7BD99" stroke-width="1"/>
+        <polygon points="203,254 224,242 224,250 203,262" fill="none" stroke="#D3A17C" stroke-width="1.6" stroke-linejoin="round"/>
+        <line x1="208" y1="255" x2="218" y2="249.5" stroke="#C99A78" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+
+      <!-- monitor -->
+      <g>
+        <ellipse cx="178" cy="228" rx="15" ry="5" fill="#DDB28E"/>
+        <rect x="173" y="208" width="10" height="16" rx="3" fill="#D7B096"/>
+        <rect x="136" y="154" width="84" height="56" rx="8" fill="#5A534F"/>
+        <rect x="140.5" y="158.5" width="75" height="43" rx="5" fill="#FFFDF7"/>
+        <rect x="146" y="163" width="22" height="3.5" rx="1.75" fill="#7FD08C"/>
+        <rect x="146" y="170" width="46" height="2.6" rx="1.3" fill="#EBE1D6"/>
+        <rect x="146" y="176" width="37" height="2.6" rx="1.3" fill="#EBE1D6"/>
+        <rect x="146" y="184" width="8" height="10" rx="2" fill="#FFC94D"/>
+        <rect x="156" y="180" width="8" height="14" rx="2" fill="#8BD98F"/>
+        <rect x="166" y="177" width="8" height="17" rx="2" fill="#FFB59B"/>
+        <circle cx="204" cy="170" r="6" fill="#FFE8DC"/>
+        <path d="M204,167 v3 l2.6,1.7" stroke="#E0916B" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <rect x="174" y="208" width="8" height="4" rx="2" fill="#EAE0D8"/>
+      </g>
+
+      <!-- coffee mug -->
+      <g>
+        <ellipse cx="212" cy="238" rx="13" ry="4.5" fill="#DDB28E" opacity=".5"/>
+        <rect x="202" y="221" width="20" height="16" rx="5" fill="#FFFFFF" stroke="#EBD3C2"/>
+        <ellipse cx="212" cy="221" rx="10" ry="3.6" fill="#F7E4D7" stroke="#EBD3C2"/>
+        <ellipse cx="212" cy="221" rx="6.6" ry="2.1" fill="#B9855C"/>
+        <path d="M222,224.5 q6.5,.5 6.5,4.5 q0,4 -6.5,4.5" fill="none" stroke="#EBD3C2" stroke-width="2.2" stroke-linecap="round"/>
+        <g class="steam" stroke="#E6CBB8" stroke-width="1.8" fill="none" stroke-linecap="round">
+          <path d="M207,215 q3,-4 0,-8"/>
+          <path d="M212,214 q3,-4 0,-9"/>
+          <path d="M217,215 q3,-4 0,-8"/>
+        </g>
+      </g>
+
+      <!-- papers + pen -->
+      <g>
+        <polygon points="146,222 168,235 156,242 134,229" fill="#FFFFFF" stroke="#EEDCCF"/>
+        <polygon points="149,219 171,232 159,239 137,226" fill="#FFFDF8" stroke="#EEDCCF"/>
+        <line x1="146" y1="228" x2="160" y2="236" stroke="#E3D2C4" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="156" y1="245" x2="170" y2="253" stroke="#8FB8E8" stroke-width="3.2" stroke-linecap="round"/>
+      </g>
+
+      <!-- sparkles -->
+      <g fill="#FFD37A">
+        <path class="tw" d="M0,-6.5 L1.7,-1.7 L6.5,0 L1.7,1.7 L0,6.5 L-1.7,1.7 L-6.5,0 L-1.7,-1.7 Z" transform="translate(258,168)"/>
+        <path class="tw d1" d="M0,-5 L1.3,-1.3 L5,0 L1.3,1.3 L0,5 L-1.3,1.3 L-5,0 L-1.3,-1.3 Z" transform="translate(348,196)"/>
+        <path class="tw d2" d="M0,-4 L1,-1 L4,0 L1,1 L0,4 L-1,1 L-4,0 L-1,-1 Z" transform="translate(222,140)"/>
+      </g>
+
+      <!-- floor plant -->
+      <g transform="translate(95,236)">
+        <ellipse cx="0" cy="3" rx="18" ry="6" fill="#E3B69C" opacity=".35"/>
+        <path d="M-2,-8 q-15,-14 -9,-28 q11,9 9,28" fill="#7FCB8A"/>
+        <path d="M2,-10 q14,-13 9,-26 q-11,9 -9,26" fill="#63BF74"/>
+        <path d="M0,-10 q1,-18 -2,-26" stroke="#4EA968" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M-13,-6 h26 l-3.5,14 h-19 z" fill="#FFBC9F"/>
+        <rect x="-15" y="-9" width="30" height="5.5" rx="2.7" fill="#FFD2BB"/>
+      </g>
+
+      <!-- mascot -->
+      <g transform="translate(310,233)">
+        <ellipse cx="0" cy="11" rx="30" ry="7.5" fill="#4EA968" opacity=".16"/>
+        <g class="mascot-bob">
+          <path d="M-25,-52 q-12,2 -17,9" stroke="#5FB874" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <circle cx="-43" cy="-42" r="4.2" fill="#5FB874"/>
+          <g class="arm-wave">
+            <path d="M25,-52 q12,-3 16,-11" stroke="#5FB874" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+            <circle cx="42" cy="-64" r="4.2" fill="#5FB874"/>
+          </g>
+          <path d="M-26,-58 L26,-58 L26,0 L8,0 L8,-20 Q8,-24 4,-24 L-4,-24 Q-8,-24 -8,-20 L-8,0 L-26,0 Z" fill="url(#gBody)"/>
+          <rect x="-34" y="-72" width="68" height="16" rx="8" fill="#5FB874"/>
+          <rect x="-32" y="-2" width="64" height="11" rx="5.5" fill="#4EA968"/>
+          <ellipse cx="-15" cy="-60" rx="5" ry="2.4" fill="#FFFFFF" opacity=".45"/>
+          <path d="M4,-72 q6,-14 18,-12 q-1,13 -13,14 z" fill="#4EA968"/>
+          <path d="M6,-71 q7,-6 14,-9" stroke="#3E9C63" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <g class="eyes">
+            <circle cx="-9" cy="-44" r="3.7" fill="#29402E"/>
+            <circle cx="9" cy="-44" r="3.7" fill="#29402E"/>
+            <circle cx="-8" cy="-45.2" r="1.2" fill="#FFFFFF"/>
+            <circle cx="10" cy="-45.2" r="1.2" fill="#FFFFFF"/>
+          </g>
+          <ellipse cx="-17.5" cy="-37" rx="4.6" ry="2.8" fill="#FFA8A8" opacity=".75"/>
+          <ellipse cx="17.5" cy="-37" rx="4.6" ry="2.8" fill="#FFA8A8" opacity=".75"/>
+          <path d="M-6,-38 q6,5.5 12,0" stroke="#29402E" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        </g>
+      </g>
+    </svg>
+
+    <p class="hero-line" id="mascotLine">오늘도 하나씩, 같이 해요.</p>
+    <p class="hero-note" id="heroNote"><span class="dot"></span> 오늘 챙길 일 <b>5</b>가지, 다 정리해 뒀어요</p>
+  </header>
+
+  <!-- ============ quick chips ============ -->
+  <div class="chips">
+    <button class="chip" type="button" data-goto="trip"><span class="em">✈️</span> 여행 <b id="chipTrip">D-18</b></button>
+    <button class="chip" type="button" data-goto="today"><span class="em">🔴</span> 20:30 <b>본방</b></button>
+    <button class="chip" type="button" data-goto="status"><span class="em">💎</span> <b>953,500P</b></button>
+    <button class="chip" type="button" data-goto="status"><span class="em">📝</span> 라운지 <b>12/70</b></button>
+  </div>
+
+  <!-- ============ tabs ============ -->
+  <nav class="tabbar" role="tablist" aria-label="비서실 메뉴">
+    <button class="tab-btn" type="button" role="tab" id="tabbtn-today" aria-controls="tab-today" aria-selected="true" data-tab="today"><span class="em">🌤</span> 오늘</button>
+    <button class="tab-btn" type="button" role="tab" id="tabbtn-status" aria-controls="tab-status" aria-selected="false" data-tab="status"><span class="em">📊</span> 현황</button>
+    <button class="tab-btn" type="button" role="tab" id="tabbtn-event" aria-controls="tab-event" aria-selected="false" data-tab="event"><span class="em">🎁</span> 체험단</button>
+    <button class="tab-btn" type="button" role="tab" id="tabbtn-trip" aria-controls="tab-trip" aria-selected="false" data-tab="trip"><span class="em">✈️</span> 여행</button>
+    <button class="tab-btn" type="button" role="tab" id="tabbtn-work" aria-controls="tab-work" aria-selected="false" data-tab="work"><span class="em">💼</span> 이직</button>
+  </nav>
+
+  <main>
+
+    <!-- ================= TODAY ================= -->
+    <section class="panel" id="tab-today" role="tabpanel" aria-labelledby="tabbtn-today">
+      <div class="card">
+        <div class="row-between">
+          <span class="pill pink">🔴 오늘 밤 20:30</span>
+          <span class="count" id="liveCountdown">계산 중…</span>
+        </div>
+        <h2 class="top-gap">《엄마가 미쳤어요》 46회 본방 LIVE</h2>
+        <p>3주차 첫 LIVE예요. 본방 댓글 <b>10개</b>만 달면 오늘 일과는 끝이에요. 다른 시청자 댓글에 티키타카로 붙여 주세요.</p>
+        <div class="mini-row">
+          <span class="mini">댓글 10개 이상</span>
+          <span class="mini">입말체로 짧게</span>
+          <span class="mini">끝나면 한 줄 보고</span>
+        </div>
+      </div>
+
+      <h3 class="sec-title"><span class="em">⏳</span> 오늘(11/30) 마감</h3>
+      <div class="card">
+        <ul class="rows">
+          <li>
+            <div class="row-line">
+              <div class="row-ico">🧴</div>
+              <div class="row-main"><b>스타일씨 · 스위트라이프 페이스타올</b><span>5,380C · 아직 미착수</span></div>
+              <span class="dday hot" data-deadline="2026-11-30">오늘</span>
+            </div>
+            <p class="row-note">구매 인증 → 블로그 후기 → 링크 제출 순서예요. 오늘 안에 인증 사진까지 남겨 두면 마감이 넘어가도 숨통이 트여요.</p>
+          </li>
+          <li>
+            <div class="row-line">
+              <div class="row-ico">📦</div>
+              <div class="row-main"><b>쿠팡CFS 안성8 FC 채용공고</b><span>보건관리자 · 오늘 마감</span></div>
+              <span class="dday hot" data-deadline="2026-11-30">오늘</span>
+            </div>
+            <p class="row-note">지원할지만 정해 주시면 제가 지원서 초안과 제출 서류 목록까지 만들어 둘게요.</p>
+          </li>
+          <li>
+            <div class="row-line">
+              <div class="row-ico">💌</div>
+              <div class="row-main"><b>〈굿파트너2〉 손편지 이벤트</b><span>오늘 당첨자 발표</span></div>
+              <span class="dday hot" data-deadline="2026-11-30">오늘</span>
+            </div>
+            <p class="row-note">발표일만 기억해 두시면 돼요. 당첨 알림이 오면 바로 알려 드릴게요.</p>
+          </li>
+          <li>
+            <div class="row-line">
+              <div class="row-ico">💳</div>
+              <div class="row-main"><b>신한 Mr.Life 캐시백 대상 확인</b><span>오늘 자정 전 카드 전환 판단</span></div>
+              <span class="dday hot" data-deadline="2026-11-30">오늘</span>
+            </div>
+            <p class="row-note">대상이 아니면 오늘 자정 전에 KB국민(최대 19.5만 원)이나 우리 카드의정석2 ROUTINE으로 갈아타야 이번 달 캐시백을 지켜요.</p>
+          </li>
+        </ul>
+      </div>
+
+      <h3 class="sec-title"><span class="em">⏰</span> 오늘의 자동 루틴</h3>
+      <div class="card">
+        <ol class="timeline" id="todayTimeline">
+          <li data-time="06:00"><span class="t">06:00</span><span class="dot"></span><div class="body"><b>7대 체험단 오늘마감 브리핑</b><span>충북 생활권 후보 4곳 확인</span></div></li>
+          <li data-time="09:00"><span class="t">09:00</span><span class="dot"></span><div class="body"><b>신한 Mr.Life 캐시백 확인</b><span>리마인드 전달 완료</span></div></li>
+          <li data-time="13:00"><span class="t">13:00</span><span class="dot"></span><div class="body"><b>다이렉트 포인트 감시</b><span>953,500P · 미승인 2건 확인</span></div></li>
+          <li data-time="14:00"><span class="t">14:00</span><span class="dot"></span><div class="body"><b>차즘 드림카 응모</b><span>오늘은 MINI 차례 · 완료</span></div></li>
+          <li data-time="20:30"><span class="t">20:30</span><span class="dot"></span><div class="body"><b>《엄마가 미쳤어요》 46회 본방 댓글</b><span>라운지 LIVE 10개</span></div></li>
+          <li data-time="23:00"><span class="t">23:00</span><span class="dot"></span><div class="body"><b>보건관리자 채용공고 브리핑</b><span>새 공고 확인 후 정리</span></div></li>
+        </ol>
+      </div>
+
+      <h3 class="sec-title"><span class="em">✅</span> 오늘 체크리스트</h3>
+      <div class="card">
+        <div class="chk-head">
+          <span class="muted">눌러서 체크하면 이 기기에 저장돼요</span>
+          <span class="tally" data-tally="today">0/0</span>
+        </div>
+        <ul class="chk" data-tally-group="today">
+          <li><label><input type="checkbox" data-key="live46"><span class="box"></span><span class="txt">《엄마가 미쳤어요》 46회 LIVE 댓글 10개</span></label></li>
+          <li><label><input type="checkbox" data-key="towel"><span class="box"></span><span class="txt">스타일씨 페이스타올 구매 인증<em>오늘 마감 · 인증 사진 먼저</em></span></label></li>
+          <li><label><input type="checkbox" data-key="mrlife"><span class="box"></span><span class="txt">Mr.Life 대상 확인하고 결과 알려 주기<em>결과에 따라 자정 전 카드 전환</em></span></label></li>
+          <li><label><input type="checkbox" data-key="cfs"><span class="box"></span><span class="txt">쿠팡CFS 안성8 FC 지원 여부 결정</span></label></li>
+          <li><label><input type="checkbox" data-key="insurance"><span class="box"></span><span class="txt">신혼여행 여행자보험 가입</span></label></li>
+          <li><label><input type="checkbox" data-key="license"><span class="box"></span><span class="txt">국제운전면허증 발급 (진천경찰서)<em>평일 09:00~18:00 · 점심 12~13시</em></span></label></li>
+          <li><label><input type="checkbox" data-key="direct"><span class="box"></span><span class="txt">내일 12/01 다이렉트 10,000P 신청 준비</span></label></li>
+        </ul>
+      </div>
+
+      <h3 class="sec-title"><span class="em">🌙</span> 내일(12/01) 미리 보기</h3>
+      <div class="card">
+        <p><b>다이렉트 댓글 100개 보상 10,000P</b> 신청일이에요. 신청하면 100만 P까지 <b>36,500P</b>만 남아요.</p>
+        <div class="taglist">
+          <span class="tag green">라운지 3주차 1일차</span>
+          <span class="tag">차즘 드림카 EV5 차례</span>
+          <span class="tag">스타일씨 위생백 D-1</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATUS ================= -->
+    <section class="panel" id="tab-status" role="tabpanel" aria-labelledby="tabbtn-status" hidden>
+      <h3 class="sec-title"><span class="em">📝</span> 네이버 라운지 · 3주차</h3>
+      <div class="card">
+        <div class="row-between">
+          <div class="big-num"><span class="n">12</span><span class="of">/ 70개</span></div>
+          <span class="pill green">11/30 ~ 12/06</span>
+        </div>
+        <div class="bar"><i data-pct="17"></i></div>
+        <div class="bar-legend"><span>이번 주 12개 완료</span><span>남은 58개</span></div>
+        <div class="kv">
+          <span class="tag">총 글 449개</span>
+          <span class="tag">주간 목표 507개</span>
+          <span class="tag">댓글 518개</span>
+        </div>
+        <div class="note-box">일반 글은 제가 <b>복붙용 초안</b>으로만 드리고, 본방 LIVE 댓글만 직접 달아요. 초안은 어제와 겹치지 않게 다른 드라마로 나눠서 준비할게요.</div>
+      </div>
+
+      <h3 class="sec-title"><span class="em">💎</span> 다이렉트 포인트</h3>
+      <div class="card">
+        <div class="row-between">
+          <div class="big-num"><span class="n">953,500</span><span class="of">P</span></div>
+          <span class="pill yellow">100만 P까지 46,500</span>
+        </div>
+        <div class="bar peach"><i data-pct="95.4"></i></div>
+        <div class="bar-legend"><span>현재 953,500P</span><span>목표 1,000,000P</span></div>
+        <ul class="rows top-gap">
+          <li>
+            <div class="row-line">
+              <div class="row-ico">🗓</div>
+              <div class="row-main"><b>내일(12/01) 댓글 100개 보상</b><span>10,000P 신청 예정</span></div>
+            </div>
+          </li>
+          <li>
+            <div class="row-line">
+              <div class="row-ico">⏳</div>
+              <div class="row-main"><b>미승인 2건 심사 대기</b><span>승인되면 4,000P 추가</span></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <h3 class="sec-title"><span class="em">💳</span> 카드 캐시백 방어</h3>
+      <div class="card">
+        <h2>오늘 자정 전에 방향 정하기</h2>
+        <p>Mr.Life 캐시백 대상이면 뱅크샐러드 응모만 하면 끝. 대상이 아니면 첫 결제 전에 갈아타는 게 이득이에요.</p>
+        <div class="kv">
+          <span class="tag green">KB국민 · 최대 19.5만 원</span>
+          <span class="tag">우리 카드의정석2 ROUTINE</span>
+        </div>
+        <div class="note-box">어느 쪽이 나은지 비교표는 말씀만 주시면 바로 만들어 드려요.</div>
+      </div>
+    </section>
+
+    <!-- ================= EVENT ================= -->
+    <section class="panel" id="tab-event" role="tabpanel" aria-labelledby="tabbtn-event" hidden>
+      <h3 class="sec-title"><span class="em">🧴</span> 스타일씨 · 선정 5건</h3>
+      <div class="card">
+        <details class="acc">
+          <summary>
+            <span class="row-ico">🧴</span>
+            <span class="acc-title">스위트라이프 페이스타올<span>5,380C · 미착수</span></span>
+            <span class="dday hot" data-deadline="2026-11-30">오늘</span>
+          </summary>
+          <div class="acc-body">오늘 마감이에요. 구매처 인증 → 블로그 후기 → 링크 제출 순서라 인증부터 서두르면 좋아요.</div>
+        </details>
+        <details class="acc">
+          <summary>
+            <span class="row-ico">🗄</span>
+            <span class="acc-title">UH홈데코 위생백<span>4,400C · 미착수</span></span>
+            <span class="dday soon" data-deadline="2026-12-02">D-2</span>
+          </summary>
+          <div class="acc-body">12/02까지예요. 살림용이라 사진 찍기 쉬운 편이니 페이스타올 다음 순서로 잡으면 됩니다.</div>
+        </details>
+        <details class="acc">
+          <summary>
+            <span class="row-ico">🍽</span>
+            <span class="acc-title">세수 식세척기 세제<span>6,990C · 미착수</span></span>
+            <span class="dday" data-deadline="2026-12-07">D-7</span>
+          </summary>
+          <div class="acc-body">12/07까지 여유가 있어요. 주방 사진을 미리 몇 장 모아 두면 후기가 빨라져요.</div>
+        </details>
+        <details class="acc">
+          <summary>
+            <span class="row-ico">🕯</span>
+            <span class="acc-title">더티노프 디퓨저<span>구매처 인증 완료 · 검수중</span></span>
+            <span class="dday" data-deadline="2026-12-09">D-9</span>
+          </summary>
+          <div class="acc-body">
+            <ul>
+              <li>11/24 구매처 인증 완료, 검수 결과 대기 중이에요.</li>
+              <li>쿠팡 리뷰 사진·본문 보완 문구를 전달해 뒀어요.</li>
+            </ul>
+          </div>
+        </details>
+        <details class="acc">
+          <summary>
+            <span class="row-ico">🧥</span>
+            <span class="acc-title">Unihome 행거<span>검수중 · 쿠팡 리뷰 재제출</span></span>
+            <span class="dday" data-deadline="2026-12-11">D-11</span>
+          </summary>
+          <div class="acc-body">
+            <ul>
+              <li>구매평 사진 10장·800자 기준으로 다시 올려 재제출했어요.</li>
+              <li>재반려가 오면 최신 제출 화면 캡처로 다시 대응할게요.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <h3 class="sec-title"><span class="em">🔁</span> 레뷰 · 신청 중 15건</h3>
+      <div class="card">
+        <p>결과를 기다리는 중이에요. 당첨 알림이 오면 바로 정리해서 알려 드릴게요.</p>
+        <div class="taglist">
+          <span class="tag">선구매 페이백 캐리어 2건</span>
+          <span class="tag">스텐 도마</span>
+          <span class="tag">스팀다리미</span>
+          <span class="tag">키케이스 2건</span>
+          <span class="tag">0원 배송형</span>
+        </div>
+      </div>
+
+      <h3 class="sec-title"><span class="em">🎟</span> 오늘 응모 완료</h3>
+      <div class="card">
+        <p>퀴즈·설문 9곳을 마쳤어요.</p>
+        <div class="taglist">
+          <span class="tag green">한국전력</span>
+          <span class="tag green">경기도뉴스포털</span>
+          <span class="tag green">성평등가족부</span>
+          <span class="tag green">대구도시개발공사</span>
+          <span class="tag green">한의학연구원</span>
+          <span class="tag green">국립중앙도서관</span>
+          <span class="tag green">산림청</span>
+          <span class="tag green">한국건설기술연구원</span>
+          <span class="tag green">대한민국 구석구석</span>
+        </div>
+        <div class="note-box">비로그인 이벤트 5건도 함께 응모했어요. 발표일이 다가오면 따로 알려 드릴게요.</div>
+      </div>
+
+      <h3 class="sec-title"><span class="em">🏆</span> 방문형 당첨</h3>
+      <div class="card">
+        <ul class="rows">
+          <li>
+            <div class="row-line">
+              <div class="row-ico">🍚</div>
+              <div class="row-main"><b>진천 은아네한식뷔페</b><span>충북 진천 · 방문형</span></div>
+              <span class="dday soon" data-deadline="2026-12-03">D-3</span>
+            </div>
+            <p class="row-note">이번 주 안에 다녀오면 좋아요. 방문 전에 예약이 필요한지 확인해 둘게요.</p>
+          </li>
+          <li>
+            <div class="row-line">
+              <div class="row-ico">🍲</div>
+              <div class="row-main"><b>음성 소담밥집</b><span>충북 음성 · 방문형</span></div>
+              <span class="dday soon" data-deadline="2026-12-01">D-1</span>
+            </div>
+            <p class="row-note">내일까지예요. 오늘 저녁이나 내일 점심에 들를 수 있는지 알려 주세요.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= TRIP ================= -->
+    <section class="panel" id="tab-trip" role="tabpanel" aria-labelledby="tabbtn-trip" hidden>
+      <div class="card trip-hero">
+        <div class="row-between">
+          <span class="pill blue">✈️ 12/18 ~ 12/28 · 9박 10일</span>
+          <span class="muted">신혼여행</span>
+        </div>
+        <div class="big-num top-gap"><span class="n" id="tripDays">D-18</span><span class="of" id="tripDaysSub">출국까지 18일</span></div>
+        <div class="route">
+          <span>청주</span><i>›</i><span>타이베이</span><i>›</i><span>기륭·크루즈</span><i>›</i><span>홍콩</span><i>›</i><span>마카오</span><i>›</i><span>청주</span>
+        </div>
+      </div>
+
+      <h3 class="sec-title"><span class="em">🗺</span> 일정 한눈에</h3>
+      <div class="card">
+        <details class="acc" open>
+          <summary>
+            <span class="row-ico">🌙</span>
+            <span class="acc-title">12/18(금) ~ 12/19(토) · 타이베이<span>메이어 인 2박 · 새벽 도착</span></span>
+          </summary>
+          <div class="acc-body">
+            <ul>
+              <li>18일 밤 청주 출발 → 19일 새벽 타이베이 도착</li>
+              <li>새벽 체크인 메모는 호텔에 미리 접수해 뒀어요</li>
+              <li>가능한 높은 층으로 배정 요청 완료</li>
+            </ul>
+          </div>
+        </details>
+        <details class="acc">
+          <summary>
+            <span class="row-ico">🚢</span>
+            <span class="acc-title">12/20(일) ~ 12/24(목) · MSC 벨리시마<span>기륭 승선 18:00 → 4박 5일</span></span>
+          </summary>
+          <div class="acc-body">
+            <ul>
+              <li>12/21 미야코지마 · 12/22 오키나와 나하 · 12/23 이시가키</li>
+              <li>12/24 오전 7시 기륭 도착 후 하선</li>
+              <li>기항지 렌트카 3건 예약 완료 — 운전면허 준비가 관건이에요</li>
+            </ul>
+          </div>
+        </details>
+        <details class="acc">
+          <summary>
+            <span class="row-ico">🗼</span>
+            <span class="acc-title">12/24(목) ~ 12/25(금) · 마카오<span>스튜디오 시티 1박 · 에펠탑 뷰</span></span>
+          </summary>
+          <div class="acc-body">
+            <ul>
+              <li>홍콩공항 환승구역 E2에서 직통버스로 마카오 포트까지 이동 (무료 프로모션)</li>
+              <li>마카오 포트 H3·H4 승차장에서 호텔 무료 셔틀 (10:00~22:30)</li>
+              <li>도착 축하 디저트 확정 · 디너는 정중히 거절해 뒀어요</li>
+            </ul>
+          </div>
+        </details>
+        <details class="acc">
+          <summary>
+            <span class="row-ico">🌃</span>
+            <span class="acc-title">12/25(금) ~ 12/27(일) · 홍콩<span>더 솔즈베리 YMCA 2박</span></span>
+          </summary>
+          <div class="acc-body">
+            <ul>
+              <li>고층·조용한 방 배정을 최우선으로 요청해 뒀어요</li>
+              <li>크리스마스 시즌이라 저녁 일정은 미리 정해 두면 좋아요</li>
+            </ul>
+          </div>
+        </details>
+        <details class="acc">
+          <summary>
+            <span class="row-ico">🏠</span>
+            <span class="acc-title">12/28(월) · 청주 도착<span>새벽 출발 · 제주 경유</span></span>
+          </summary>
+          <div class="acc-body">28일 새벽 홍콩 출발 → 제주 경유 → 오전 10시쯤 청주 도착 예정이에요.</div>
+        </details>
+      </div>
+
+      <h3 class="sec-title"><span class="em">🎒</span> 떠나기 전 준비</h3>
+      <div class="card">
+        <div class="chk-head">
+          <span class="muted">체크한 항목은 이 기기에 저장돼요</span>
+          <span class="tally" data-tally="trip">0/0</span>
+        </div>
+        <ul class="chk" data-tally-group="trip">
+          <li><label><input type="checkbox" data-key="passport"><span class="box"></span><span class="txt">여권 수령 확인 + 예약에 여권번호 반영</span></label></li>
+          <li><label><input type="checkbox" data-key="idp"><span class="box"></span><span class="txt">국제운전면허증 두 사람 몫 준비<em>진천경찰서 8,500원 · 여권 사진 재활용</em></span></label></li>
+          <li><label><input type="checkbox" data-key="travel-ins"><span class="box"></span><span class="txt">여행자보험 가입<em>해외 질병 의료비는 1,000만 원 이상으로</em></span></label></li>
+          <li><label><input type="checkbox" data-key="macau-bus"><span class="box"></span><span class="txt">마카오 직통버스 0원 사전 예약<em>예약 창이 11월 말~12월 초에 열려요</em></span></label></li>
+          <li><label><input type="checkbox" data-key="cruise-addon"><span class="box"></span><span class="txt">크루즈 인터넷·음료 사전 구매<em>탑승 후보다 15~20% 저렴</em></span></label></li>
+          <li><label><input type="checkbox" data-key="wrinkle"><span class="box"></span><span class="txt">주름제거 스프레이 챙기기<em>크루즈는 스팀다리미 반입 금지</em></span></label></li>
+          <li><label><input type="checkbox" data-key="pouch"><span class="box"></span><span class="txt">압축 파우치 준비<em>기내 수하물만인 구간이 있어요</em></span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= WORK ================= -->
+    <section class="panel" id="tab-work" role="tabpanel" aria-labelledby="tabbtn-work" hidden>
+      <h3 class="sec-title"><span class="em">💼</span> 지켜보는 채용공고 3건</h3>
+      <div class="card">
+        <ul class="rows">
+          <li>
+            <div class="row-line">
+              <div class="row-ico">🏭</div>
+              <div class="row-main"><b>코스메카코리아 음성 본사</b><span>보건관리자 · 충북 음성</span></div>
+              <span class="dday" data-deadline="2026-12-18">D-18</span>
+            </div>
+            <p class="row-note">집에서 가까운 쪽이라 눈여겨볼 만해요. 마감 전에 자소서 방향을 잡아 둘게요.</p>
+          </li>
+          <li>
+            <div class="row-line">
+              <div class="row-ico">📦</div>
+              <div class="row-main"><b>쿠팡CFS 안성8 FC</b><span>보건관리자 · 경기 안성</span></div>
+              <span class="dday hot" data-deadline="2026-11-30">오늘</span>
+            </div>
+            <p class="row-note">오늘 마감이에요. 지원할지 오늘 안에 정하면 제가 바로 준비할게요.</p>
+          </li>
+          <li>
+            <div class="row-line">
+              <div class="row-ico">🏢</div>
+              <div class="row-main"><b>쿠팡 광역 사업장</b><span>보건관리자 · 대전 거점 · 채용 시 마감</span></div>
+              <span class="dday">상시</span>
+            </div>
+            <p class="row-note">상시 채용이라 급하지 않지만, 대전 거점이라 통근 조건을 먼저 따져 보면 좋아요.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>매일 밤 23시에 새 공고를 훑어요</h2>
+        <p>대기업·공기업 정규직, 간호사 면허, 정규직 보건관리자 조건으로만 걸러서 정리해 드려요. 조건에 맞는 새 공고가 없으면 조용히 넘어가요.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <details>
+      <summary>📱 아이폰에서 앱처럼 열기</summary>
+      <ol>
+        <li>Safari로 이 페이지 주소를 열어요.</li>
+        <li>아래쪽 <b>공유</b> 버튼을 눌러요.</li>
+        <li><b>홈 화면에 추가</b>를 고르면 앱처럼 아이콘이 생겨요.</li>
+      </ol>
+    </details>
+    <p class="fin">
+      펌킨이 매일 아침 새로 정리해 드려요 · 기준 2026-11-30<br>
+      민감한 개인정보는 담지 않았어요
+    </p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var SNAPSHOT = '2026-11-30';
+  var LINES = [
+    '오늘도 하나씩, 같이 해요.',
+    '마감은 제가 먼저 봐둘게요.',
+    '커피 한 모금 하고 시작해요!',
+    '오늘 챙길 건 다 정리해 뒀어요.',
+    '잘하고 있어요, 진경 님.'
+  ];
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function nowKST() {
+    var d = new Date();
+    return new Date(d.getTime() + (d.getTimezoneOffset() + 540) * 60000);
+  }
+  function isoOfDate(d) {
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function parseDay(s) {
+    var p = String(s).split('-');
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  function dayDiff(a, b) {
+    var t = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+    var u = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+    return Math.round((u - t) / 86400000);
+  }
+
+  /* ---------- clock + hero ---------- */
+  function tick() {
+    var k = nowKST();
+    var clock = $('#clock');
+    if (clock) { clock.textContent = pad(k.getHours()) + ':' + pad(k.getMinutes()); }
+
+    var note = $('#heroNote');
+    if (note && isoOfDate(k) !== SNAPSHOT) {
+      note.className = 'hero-note stale';
+      note.innerHTML = '<span class="dot"></span> 기준일이 지났어요 · 새로 정리해서 올려 드릴게요';
+    }
+  }
+
+  function pickLine() {
+    var k = nowKST();
+    var seed = k.getFullYear() * 372 + (k.getMonth() + 1) * 31 + k.getDate();
+    var line = LINES[seed % LINES.length];
+    var el = $('#mascotLine');
+    if (el) { el.textContent = line; }
+  }
+
+  /* ---------- tabs ---------- */
+  var TAB_KEY = 'pumpkin.tab.v1';
+
+  function fillBars(scope) {
+    var root = scope || document;
+    $$('.bar > i', root).forEach(function (el) {
+      var pct = parseFloat(el.getAttribute('data-pct')) || 0;
+      pct = Math.max(0, Math.min(100, pct));
+      el.style.width = '0%';
+      window.setTimeout(function () { el.style.width = pct + '%'; }, 80);
+    });
+  }
+
+  function showTab(id, save) {
+    $$('.tab-btn').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === id;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.classList.toggle('is-on', on);
+    });
+    $$('.panel').forEach(function (p) {
+      var on = p.id === 'tab-' + id;
+      p.classList.toggle('is-on', on);
+      if (on) { p.removeAttribute('hidden'); } else { p.setAttribute('hidden', ''); }
+    });
+    var panel = document.getElementById('tab-' + id);
+    if (panel) { fillBars(panel); }
+    if (save) {
+      try { localStorage.setItem(TAB_KEY, id); } catch (e) { /* 저장 불가 환경 무시 */ }
+    }
+  }
+
+  $$('.tab-btn').forEach(function (b) {
+    b.addEventListener('click', function () { showTab(b.getAttribute('data-tab'), true); });
+  });
+
+  $$('.chip[data-goto]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.getAttribute('data-goto');
+      showTab(id, true);
+      var bar = $('.tabbar');
+      if (bar) {
+        var target = $('.tab-btn[data-tab="' + id + '"]');
+        if (target && target.scrollIntoView) {
+          target.scrollIntoView({ block: 'nearest', inline: 'center' });
+        }
+      }
+    });
+  });
+
+  /* ---------- d-day badges ---------- */
+  function updateDdays() {
+    var today = nowKST();
+    $$('[data-deadline]').forEach(function (el) {
+      var target = parseDay(el.getAttribute('data-deadline'));
+      var diff = dayDiff(today, target);
+      el.classList.remove('hot', 'soon', 'done');
+      if (diff === 0) {
+        el.textContent = '오늘';
+        el.classList.add('hot');
+      } else if (diff > 0) {
+        el.textContent = 'D-' + diff;
+        if (diff <= 3) { el.classList.add('soon'); }
+      } else {
+        el.textContent = '마감';
+        el.classList.add('done');
+      }
+    });
+
+    var days = dayDiff(today, parseDay('2026-12-18'));
+    var big = $('#tripDays');
+    var sub = $('#tripDaysSub');
+    var chip = $('#chipTrip');
+    if (days > 0) {
+      if (big) { big.textContent = 'D-' + days; }
+      if (sub) { sub.textContent = '출국까지 ' + days + '일'; }
+      if (chip) { chip.textContent = 'D-' + days; }
+    } else if (days === 0) {
+      if (big) { big.textContent = 'D-DAY'; }
+      if (sub) { sub.textContent = '오늘 출국이에요!'; }
+      if (chip) { chip.textContent = 'D-DAY'; }
+    } else {
+      if (big) { big.textContent = '여행 중'; }
+      if (sub) { sub.textContent = '즐거운 시간 보내세요'; }
+      if (chip) { chip.textContent = '여행 중'; }
+    }
+  }
+
+  /* ---------- today timeline ---------- */
+  function updateTimeline() {
+    var list = $('#todayTimeline');
+    if (!list) { return; }
+    var k = nowKST();
+    var isSnapshotDay = isoOfDate(k) === SNAPSHOT;
+    var nowMin = k.getHours() * 60 + k.getMinutes();
+    var items = $$('li', list);
+    var markedNext = false;
+
+    items.forEach(function (li) {
+      li.classList.remove('done', 'next');
+      if (!isSnapshotDay) { return; }
+      var parts = String(li.getAttribute('data-time')).split(':');
+      var min = Number(parts[0]) * 60 + Number(parts[1]);
+      if (nowMin >= min + 40) {
+        li.classList.add('done');
+      } else if (!markedNext && nowMin < min) {
+        li.classList.add('next');
+        markedNext = true;
+      }
+    });
+  }
+
+  /* ---------- live countdown ---------- */
+  function updateLive() {
+    var el = $('#liveCountdown');
+    if (!el) { return; }
+    var now = new Date();
+    var start = new Date('2026-11-30T20:30:00+09:00');
+    var end = new Date('2026-11-30T22:40:00+09:00');
+    if (now < start) {
+      var diff = start.getTime() - now.getTime();
+      var h = Math.floor(diff / 3600000);
+      var m = Math.floor((diff % 3600000) / 60000);
+      var label = (h > 0 ? h + '시간 ' : '') + m + '분 남았어요';
+      el.textContent = label;
+      el.className = 'count';
+    } else if (now < end) {
+      el.textContent = '지금 본방 중!';
+      el.className = 'count count-live';
+    } else {
+      el.textContent = '오늘 본방은 끝났어요';
+      el.className = 'count count-done';
+    }
+  }
+
+  /* ---------- checklist ---------- */
+  var CHK_KEY = 'pumpkin.check.v1';
+  var store = {};
+  try {
+    store = JSON.parse(localStorage.getItem(CHK_KEY) || '{}') || {};
+  } catch (e) {
+    store = {};
+  }
+
+  function saveStore() {
+    try { localStorage.setItem(CHK_KEY, JSON.stringify(store)); } catch (e) { /* 무시 */ }
+  }
+
+  function updateTally(group) {
+    var list = document.querySelector('[data-tally-group="' + group + '"]');
+    var out = document.querySelector('[data-tally="' + group + '"]');
+    if (!list || !out) { return; }
+    var boxes = $$('input[type="checkbox"]', list);
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    out.textContent = done + '/' + boxes.length;
+  }
+
+  $$('input[type="checkbox"][data-key]').forEach(function (inp) {
+    var key = inp.getAttribute('data-key');
+    if (store[key]) { inp.checked = true; }
+    inp.addEventListener('change', function () {
+      store[key] = inp.checked;
+      saveStore();
+      var group = inp.closest('[data-tally-group]');
+      if (group) { updateTally(group.getAttribute('data-tally-group')); }
+    });
+  });
+
+  ['today', 'trip'].forEach(updateTally);
+
+  /* ---------- boot ---------- */
+  pickLine();
+  tick();
+  updateDdays();
+  updateTimeline();
+  updateLive();
+
+  var savedTab = null;
+  try { savedTab = localStorage.getItem(TAB_KEY); } catch (e) { savedTab = null; }
+  if (savedTab && document.getElementById('tab-' + savedTab)) {
+    showTab(savedTab, false);
+  } else {
+    showTab('today', false);
+  }
+
+  window.setInterval(function () {
+    tick();
+    updateLive();
+    updateTimeline();
+  }, 20000);
+
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) {
+      tick();
+      updateLive();
+      updateTimeline();
+      updateDdays();
+    }
+  });
+})();
+</script>
+</body>
+</html>
