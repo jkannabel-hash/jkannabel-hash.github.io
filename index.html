@@ -433,6 +433,8 @@
     text-align:center;font-variant-numeric:tabular-nums;-webkit-appearance:none;appearance:none;
   }
   .diet-metrics input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(99,191,116,.16)}
+  input[type=number]::-webkit-outer-spin-button,
+  input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   .memo{list-style:none;margin:0;padding:0}
   .memo li{display:flex;gap:9px;padding:10px 0;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.55;color:var(--ink-soft)}
   .memo li:first-child{border-top:0;padding-top:0}
@@ -1846,5 +1848,3 @@
 </script>
 </body>
 </html>
-
-<!-- 2026-12-01 00:30 빌드 재트리거 -->
