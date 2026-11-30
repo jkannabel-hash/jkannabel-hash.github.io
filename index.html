@@ -1354,6 +1354,7 @@
           <span class="muted" id="dietDateLabel">—</span>
         </div>
         <div class="big-num top-gap"><span class="n" id="dietNow">—</span><span class="of">kg</span></div>
+        <div class="muted" id="dietDelta" style="margin:2px 0 12px;">—</div>
         <div class="bar"><i id="dietBar" data-pct="0"></i></div>
         <div class="bar-legend"><span id="dietStart">시작 —</span><span id="dietLeft">목표까지 —</span></div>
         <div class="wt-form">
@@ -1895,6 +1896,19 @@
     }
     var st = $('#dietStart');
     if (st) { st.textContent = '시작 ' + kgText(start) + 'kg (' + mdText(list[0].d) + ')'; }
+    var dl = $('#dietDelta');
+    if (dl) {
+      var pv = list.length > 1 ? list[list.length - 2] : null;
+      var dtxt = '';
+      if (pv) {
+        var dw = latest.w - pv.w;
+        if (Math.abs(dw) < 0.05) { dtxt = mdText(pv.d) + '와 같아요'; }
+        else if (dw < 0) { dtxt = mdText(pv.d) + '보다 ▼ ' + kgText(Math.abs(dw)) + 'kg'; }
+        else { dtxt = mdText(pv.d) + '보다 ▲ ' + kgText(dw) + 'kg'; }
+      }
+      dl.textContent = dtxt;
+      dl.style.display = dtxt ? '' : 'none';
+    }
     var lf = $('#dietLeft');
     if (lf) {
       var left = latest.w - DIET_GOAL;
