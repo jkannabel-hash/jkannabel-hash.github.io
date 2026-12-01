@@ -1942,7 +1942,7 @@
   var DIET_KEY = 'pumpkin.diet.v1';
   var DIET_GOAL = 48.0;
   var STEP_GOAL = 8000;
-  var DIET_SAMPLE = [{ d: '2026-11-13', w: 58.8 }, { d: '2026-11-30', w: 58.5 }, { d: '2026-12-01', w: 58.9 }];
+  var DIET_SAMPLE = [{ d: '2026-11-13', w: 58.8 }, { d: '2026-11-30', w: 58.5 }, { d: '2026-12-01', w: 58.9 }, { d: '2026-12-02', w: 58.9 }];
   var diet = { weights: DIET_SAMPLE, days: {} };
   try {
     var rawDiet = localStorage.getItem(DIET_KEY);
@@ -1955,6 +1955,9 @@
       }
       if (!diet.weights.some(function (w) { return w.d === '2026-12-01'; })) {
         diet.weights.push({ d: '2026-12-01', w: 58.9 });
+      }
+      if (!diet.weights.some(function (w) { return w.d === '2026-12-02'; })) {
+        diet.weights.push({ d: '2026-12-02', w: 58.9 });
       }
     }
   } catch (e) { diet = { weights: DIET_SAMPLE, days: {} }; }
